@@ -1,0 +1,15 @@
+.alert {
+    padding: 8px 4px;
+    border: 1px solid;
+    border-radius: 4px;
+}
+.alert-info {
+    background-color: #90e0ef;
+    border-color: #ade8f4;
+    color: #fff;
+}
+.alert-error {
+    background-color: #e63946;
+    border-color: #ef233c;
+    color: #fff;
+}

@@ -1,0 +1,22 @@
+{
+    "name": "rahmadho/projects",
+    "description": "Kumpulan aplikasi native PHP",
+    "autoload": {
+        "psr-4": {
+            "Rahmadho\\Projects\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "rahmadho",
+            "email": "rahmadho@gmail.com"
+        }
+    ],
+    "composer-options": {
+        "optimize-auto-load": true
+    },
+    "require": {
+        "bramus/router": "^1.6",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
