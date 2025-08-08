@@ -3,13 +3,54 @@
     border: 1px solid;
     border-radius: 4px;
 }
+
 .alert-info {
     background-color: #90e0ef;
     border-color: #ade8f4;
     color: #fff;
 }
+
 .alert-error {
     background-color: #e63946;
     border-color: #ef233c;
     color: #fff;
+}
+
+.table {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid rgb(209 213 219);
+    /* border-gray-300 */
+    border-radius: 0.5rem;
+    /* rounded-lg */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* shadow-lg */
+}
+
+.table thead {
+    background-color: rgb(31 41 55);
+    /* bg-gray-800 */
+    color: white;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem 1.5rem;
+    /* px-6 py-3 */
+    font-size: 0.875rem;
+    /* text-sm */
+    text-align: left;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid rgb(229 231 235);
+    /* border-b */
+}
+
+.table tbody tr:hover {
+    background-color: rgb(243 244 246);
+    /* hover:bg-gray-100 */
 }

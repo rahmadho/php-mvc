@@ -1,10 +1,10 @@
 <?php
 if (!function_exists('view')) {
-    function view($path, $data = [])
+    function view($view_path, $data = [])
     {
         // Check if template file exists
-        if (!file_exists($path)) {
-            throw new Exception("View template '$path' not found");
+        if (!file_exists($file_path = view_root($view_path))) {
+            throw new Exception("View template '$file_path' not found");
         }
 
         // Extract variables from data array
@@ -14,7 +14,7 @@ if (!function_exists('view')) {
         // ob_start();
 
         // Include the view template file
-        include $path;
+        include $file_path;
 
         // Get captured output
         // $output = ob_get_contents();
@@ -27,8 +27,19 @@ if (!function_exists('view')) {
     }
 }
 if (!function_exists('template')) {
-    function template($file) {
-        return __DIR__."/../views/template/".$file.".php";
+    function template($file, $data = []) {
+        $path = __DIR__."/../views/template/".$file.".php";
+        if (!file_exists($path)) {
+            throw new Exception("Component template '$path' not found");
+        }
+        // Extract variables from data array
+        extract($data);
+        include $path;
+    }
+}
+if (!function_exists('view_root')) {
+    function view_root($path) {
+        return __DIR__."/../views/pages/$path.php";
     }
 }
 if (!function_exists('redirect')) {
@@ -53,13 +64,13 @@ if (!function_exists('url')) {
     function url($path = '') {
         // $isHTTPS = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on';
         // $protocol = $isHTTPS ? 'https://' : 'http://';
-        $host = env('HOST', $_SERVER['HTTP_HOST']);
+        $host = env('APP_HOST', $_SERVER['HTTP_HOST']);
         return $host.'/'.ltrim($path, '/');
     }
 }
 if (!function_exists('asset')) {
     function asset($path = '') {
-        $host = env('HOST', $_SERVER['HTTP_HOST']);
+        $host = env('APP_HOST', $_SERVER['HTTP_HOST']);
         return $host.'/public/'.ltrim($path, '/');
     }
 }
@@ -126,12 +137,14 @@ if (!function_exists('collect')) {
 
 // Request
 if (!function_exists('post')) {
-    function post($key) {
-        return ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST[$key])) ? $_POST[$key] : null;
+    function post($key = null) {
+        if ($key) return ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST[$key])) ? $_POST[$key] : null;
+        return $_POST;
     }
 }
 if (!function_exists('get')) {
-    function get($key) {
-        return ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET[$key])) ? $_GET[$key] : null;
+    function get($key = null) {
+        if ($key) return ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET[$key])) ? $_GET[$key] : null;
+        return $_GET;
     }
 }

@@ -11,6 +11,12 @@
             <li class="pt-1.5 font-dm text-sm font-medium text-slate-700">
                 <a href="/users/index">Users</a>
             </li>
+            <li class="pt-1.5 font-dm text-sm font-medium text-slate-700">
+                <a href="/configs/index">Configs</a>
+            </li>
+            <li class="pt-1.5 font-dm text-sm font-medium text-slate-700">
+                <a href="/profile">Profile</a>
+            </li>
         </ul>
         <div class="flex-grow"></div>
         <div class="hidden items-center justify-center gap-6 md:flex">
